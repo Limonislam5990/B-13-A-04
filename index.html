@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <header class="w-[80%] mx-auto mt-10">
+        <h1 class="text-xl font-bold text-blue-1000 mb-3.5">Job Application Tracker</h1>
+        <div class="grid grid-cols-3 gap-4">
+            <div class="bg-gray-100 p-4 rounded-2xl">
+                <p class="text-black-600">Total</p>
+            <p id="totalElement" class="text-2xl font-bold">0</p>
+            </div>
+            <div class="bg-gray-100 p-4 rounded-2xl">
+                <p class="text-black-600">Interview</p>
+            <p id="interviewElement" class="text-2xl font-bold">0</p>
+            </div>
+            <div class="bg-gray-100 p-4 rounded-2xl">
+                <p class="text-black-600">Rejected</p>
+            <p id="rejectedElement" class="text-2xl font-bold">0</p>
+            </div>
+        </div>
+    </header>
+
+<hr class="my-4 caret-amber-50">
+
+<h2 class="text-xl font-medium ml-40">Available Jobs</h2>
+
+    <main class="w-[80%] mx-auto ">
+        <div class="mt-5 gap-6 flex font-serif mb-5">
+            <button onclick="toggleStyle('all-element-btn')" class="bg-gray text-black px-3 py-1.5"  id="all-element-btn">All</button>
+            <button onclick="toggleStyle('interview-element-btn')" class="bg-gray text-black px-3 py-1.5" id="interview-element-btn">Interview</button>
+            <button onclick="toggleStyle('rejected-element-btn')" class="bg-gray text-black px-3 py-1.5" id="rejected-element-btn">Rejected</button>
+        </div>
+
+        <!--Filtered card-->
+
+        <section id="filtered-section" class="hidden">
+
+        </section>
+
+        <section id="allCards" class="space-y-6">
+
+            <!-- card 1-->
+             <div class="card flex justify-between border p-8">
+                 <!-- main part 1-->
+                <div class="space-y-6">
+                    <div>
+                        <p class="Mobile text-2xl">Mobile First Corp 1</p>
+                        <p class="react">React Native Developer</p>                       
+                        <br>  
+                        <p class="Remot">Remote • Full-time • $130,000 - $175,000</p>                      
+                    </div>
+                     <!-- main part 2-->                      
+                      <div class="flex gap-5">                      
+                        <p class="NotApplied bg-green-100  px-3 py-1.5">Not Applied</p>
+                      </div>
+                      <!-- main part 3--> 
+                       <div>                       
+                        <p class="build">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
+                       </div>
+
+                       <div class="flex gap-5">
+                        <button class="interview-btn bg-green-200 px-3 py-1.5">interview</button>
+                        <button class="rejected-btn bg-red-200 px-3 py-1.5">Rejected</button>
+                       </div>
+                </div>
+                 <!-- card 2-->
+                <div> 
+                    <button class="delete-btn bg-red-200 px-3 py-1.5">Delete</button>
+                </div>
+             </div>
+            <!-- card 2-->
+             <div class="card flex justify-between border p-8 ">
+                 <!-- main part 1-->
+                <div class="space-y-6">
+                    <div>
+                        <p class="Mobile text-2xl">WebFlow Agency</p>
+                        <p class="react">Web Designer & Developer</p>                       
+                        <br>  
+                        <p class="Remot">Los Angeles, CA • Part-time • $80,000 - $120,000</p>                      
+                    </div>
+                     <!-- main part 2-->                      
+                      <div class="flex gap-5">                      
+                        <p class="NotApplied bg-green-100 px-3 py-1.5">Not Applied</p>
+                      </div>
+                      <!-- main part 3--> 
+                       <div>                       
+                        <p class="build">Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.</p>
+                       </div>
+
+                       <div class="flex gap-5">
+                        <button class="interview-btn bg-green-200 px-3 py-1.5">interview</button>
+                        <button class="rejected-btn bg-red-200 px-3 py-1.5">Rejected</button>
+                       </div>
+                </div>
+                 <!-- card 2-->
+                <div> 
+                    <button class="delete-btn bg-red-200 px-3 py-1.5">Delete</button>
+                </div>
+             </div>
+            <!-- card 3-->
+             <div class="card flex justify-between border p-8 ">
+                 <!-- main part 1-->
+                <div class="space-y-6">
+                    <div>
+                        <p class="Mobile text-2xl">DataViz Solutions 3</p>
+                        <p class="react">Data Visualization Specialist</p>                       
+                        <br>  
+                        <p class="Remot">Boston, MA • Full-time • $125,000 - $165,000</p>                      
+                    </div>
+                     <!-- main part 2-->                      
+                      <div class="flex gap-5">                      
+                        <p class="NotApplied bg-green-100 px-3 py-1.5">Not Applied</p>
+                      </div>
+                      <!-- main part 3--> 
+                       <div>                       
+                        <p class="build">Transform complex data into compelling visualizations. Required skills: D3.js, React, and strong analytical thinking.</p>
+                       </div>
+
+                       <div class="flex gap-5">
+                        <button class="interview-btn bg-green-200 px-3 py-1.5">interview</button>
+                        <button class="rejected-btn bg-red-200 px-3 py-1.5">Rejected</button>
+                       </div>
+                </div>
+                 <!-- card 2-->
+                <div> 
+                    <button class="delete-btn bg-red-200 px-3 py-1.5">Delete</button>
+                </div>
+             </div>
+             
+             <!-- card 4-->
+              <div class="card flex justify-between border p-8 ">
+                  <!-- main part 1-->
+                 <div class="space-y-6">
+                     <div>
+                         <p class="Mobile text-2xl">CloudFirst Inc</p>
+                         <p class="react">Backend Developer</p>                       
+                         <br>  
+                         <p class="Remot">Seattle, WA • Full-time • $140,000 - $190,000</p>                      
+                     </div>
+                      <!-- main part 2-->                      
+                       <div class="flex gap-5">                      
+                         <p class="NotApplied bg-green-100 px-3 py-1.5">Not Applied</p>
+                       </div>
+                       <!-- main part 3--> 
+                        <div>                       
+                         <p class="build">Design and maintain scalable backend systems using Python and AWS. Work with modern DevOps practices and cloud infrastructure.</p>
+                        </div>
+ 
+                        <div class="flex gap-5">
+                         <button class="interview-btn bg-green-200 px-3 py-1.5">interview</button>
+                         <button class="rejected-btn bg-red-200 px-3 py-1.5">Rejected</button>
+                        </div>
+                 </div>
+                  <!-- card 2-->
+                 <div> 
+                     <button class="delete-btn bg-red-200 px-3 py-1.5">Delete</button>
+                 </div>
+              </div>
+             <!-- card 5-->
+              <div class="card flex justify-between border p-8 ">
+                  <!-- main part 1-->
+                 <div class="space-y-6">
+                     <div>
+                         <p class="Mobile text-2xl">MegaCorp Solutions 5</p>
+                         <p class="react">JavaScript Developer</p>                       
+                         <br>  
+                         <p class="Remot">New York, NY • Full-time • $130,000 - $170,00</p>                      
+                     </div>
+                      <!-- main part 2-->                      
+                       <div class="flex gap-5">                      
+                         <p class="NotApplied bg-green-100 px-3 py-1.5">Not Applied</p>
+                       </div>
+                       <!-- main part 3--> 
+                        <div>                       
+                         <p class="build">Build enterprise applications with JavaScript and modern frameworks. We offer competitive compensation, health insurance, and professional development opportunities.</p>
+                        </div>
+ 
+                        <div class="flex gap-5">
+                         <button class="interview-btn bg-green-200 px-3 py-1.5">interview</button>
+                         <button class="rejected-btn bg-red-200 px-3 py-1.5">Rejected</button>
+                        </div>
+                 </div>
+                  <!-- card 2-->
+                 <div> 
+                     <button class="delete-btn bg-red-200 px-3 py-1.5">Delete</button>
+                 </div>
+              </div>
+             <!-- card 6-->
+              <div class="card flex justify-between border p-8 ">
+                  <!-- main part 1-->
+                 <div class="space-y-6">
+                     <div>
+                         <p class="Mobile text-2xl">StartupXYZ 6</p>
+                         <p class="react">Full Stack Engineer</p>                       
+                         <br>  
+                         <p class="Remot">Remote • Full-time • $120,000 - $160,000</p>                      
+                     </div>
+                      <!-- main part 2-->                      
+                       <div class="flex gap-5">                      
+                         <p class="NotApplied bg-green-100 px-3 py-1.5">Not Applied</p>
+                       </div>
+                       <!-- main part 3--> 
+                        <div>                       
+                         <p class="build">Join our fast-growing startup and work on our core platform. Experience with Node.js and React required. Great benefits and equity package included.</p>
+                        </div>
+ 
+                        <div class="flex gap-5">
+                         <button class="interview-btn bg-green-200 px-3 py-1.5">interview</button>
+                         <button class="rejected-btn bg-red-200 px-3 py-1.5">Rejected</button>
+                        </div>
+                 </div>
+                  <!-- card 2-->
+                 <div> 
+                     <button class="delete-btn bg-red-200 px-3 py-1.5">Delete</button>
+                 </div>
+              </div>
+             <!-- card 7-->
+              <div class="card flex justify-between border p-8 ">
+                  <!-- main part 1-->
+                 <div class="space-y-6">
+                     <div>
+                         <p class="Mobile text-2xl">MegaCorp Solutions</p>
+                         <p class="react">JavaScript Developer</p>                       
+                         <br>  
+                         <p class="Remot">Remote • Full-time • $120,000 - $200,000</p>                      
+                     </div>
+                      <!-- main part 2-->                      
+                       <div class="flex gap-5">                      
+                         <p class="NotApplied bg-green-100 px-3 py-1.5">Not Applied</p>
+                       </div>
+                       <!-- main part 3--> 
+                        <div>                       
+                         <p class="build">Build enterprise applications with JavaScript and modern frameworks. We offer competitive compensation, health insurance, and professional development opportunities.</p>
+                        </div>
+ 
+                        <div class="flex gap-5">
+                         <button class="interview-btn bg-green-200 px-3 py-1.5">interview</button>
+                         <button class="rejected-btn bg-red-200 px-3 py-1.5">Rejected</button>
+                        </div>
+                 </div>
+                  <!-- card 2-->
+                 <div> 
+                     <button class="delete-btn bg-red-200 px-3 py-1.5">Delete</button>
+                 </div>
+              </div>
+             <!-- card 8-->
+              <div class="card flex justify-between border p-8 ">
+                  <!-- main part 1-->
+                 <div class="space-y-6">
+                     <div>
+                         <p class="Mobile text-2xl">TechCorp Industries</p>
+                         <p class="react">Senior Frontend Developer</p>                       
+                         <br>  
+                         <p class="Remot">San Francisco, CA • Full-time • $130,000 - $175,000</p>                      
+                     </div>
+                      <!-- main part 2-->                      
+                       <div class="flex gap-5">                      
+                         <p class="NotApplied bg-green-100 px-3 py-1.5">Not Applied</p>
+                       </div>
+                       <!-- main part 3--> 
+                        <div>                       
+                         <p class="build">We are looking for an experienced Frontend Developer to build scalable web applications using React and TypeScript. You will work with a talented team on cutting-edge projects.</p>
+                        </div>
+ 
+                        <div class="flex gap-5">
+                         <button class="interview-btn bg-green-200 px-3 py-1.5">interview</button>
+                         <button class="rejected-btn bg-red-200 px-3 py-1.5">Rejected</button>
+                        </div>
+                 </div>
+                  <!-- card 2-->
+                 <div> 
+                     <button class="delete-btn bg-red-200 px-3 py-1.5">Delete</button>
+                 </div>
+              </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
